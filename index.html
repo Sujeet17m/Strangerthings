@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stranger Things Collection</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Courier New", monospace;
+        background: linear-gradient(
+          135deg,
+          #0a0a0a 0%,
+          #1a0000 50%,
+          #000033 100%
+        );
+        min-height: 100vh;
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated background particles */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+            2px 2px at 20% 30%,
+            white,
+            transparent
+          ),
+          radial-gradient(2px 2px at 60% 70%, white, transparent),
+          radial-gradient(1px 1px at 50% 50%, white, transparent);
+        background-size: 200px 200px;
+        animation: backgroundFloat 20s linear infinite;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      @keyframes backgroundFloat {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(-100px, -100px);
+        }
+      }
+
+      .header {
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      h1 {
+        font-size: 3.5em;
+        text-transform: uppercase;
+        letter-spacing: 8px;
+        color: #ff0000;
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000,
+          0 0 40px #ff0000;
+        animation: flicker 2s infinite alternate;
+        margin-bottom: 10px;
+      }
+
+      @keyframes flicker {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      .subtitle {
+        color: #888;
+        font-size: 1.2em;
+        letter-spacing: 3px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        padding: 40px 20px;
+      }
+
+      .item-card {
+        background: rgba(0, 0, 0, 0.8);
+        border: 2px solid #333;
+        border-radius: 15px;
+        padding: 30px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .item-image img,
+      .item-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* preserves aspect, fills box */
+        display: block;
+      }
+
+      .item-card::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #ff0000, #0000ff, #ff0000);
+        border-radius: 15px;
+        opacity: 0;
+        z-index: -1;
+        transition: opacity 0.3s ease;
+      }
+
+      .item-card:hover::before {
+        opacity: 1;
+        animation: borderRotate 3s linear infinite;
+      }
+
+      @keyframes borderRotate {
+        0% {
+          filter: hue-rotate(0deg);
+        }
+        100% {
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      .item-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+      }
+
+      .item-image {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 20px;
+        background: #222;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .item-name {
+        font-size: 1.4em;
+        color: #ff6b6b;
+        text-align: center;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .item-description {
+        color: #aaa;
+        text-align: center;
+        line-height: 1.6;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+      }
+
+      .item-card:hover .item-description {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Individual item animations */
+      #item1 {
+        animation: fadeIn 0.5s ease-out;
+      }
+      #item2 {
+        animation: slideInLeft 0.6s ease-out 0.1s both;
+      }
+      #item3 {
+        animation: rotateIn 0.7s ease-out 0.2s both;
+      }
+      #item4 {
+        animation: bounceIn 0.8s ease-out 0.3s both;
+      }
+      #item5 {
+        animation: scaleIn 0.6s ease-out 0.4s both;
+      }
+      #item6 {
+        animation: flipIn 0.7s ease-out 0.5s both;
+      }
+      #item7 {
+        animation: slideInRight 0.8s ease-out 0.6s both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes rotateIn {
+        from {
+          opacity: 0;
+          transform: rotate(-180deg) scale(0.5);
+        }
+        to {
+          opacity: 1;
+          transform: rotate(0) scale(1);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes flipIn {
+        from {
+          opacity: 0;
+          transform: perspective(400px) rotateY(90deg);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(400px) rotateY(0);
+        }
+      }
+
+      /* Icon hover animations */
+      .item1-icon {
+        animation: wobble 2s infinite;
+      }
+      .item2-icon {
+        animation: pulse 2s infinite;
+      }
+      .item3-icon {
+        animation: spin 8s linear infinite;
+      }
+      .item4-icon {
+        animation: bounce 2s infinite;
+      }
+      .item5-icon {
+        animation: glow 2s infinite;
+      }
+      .item6-icon {
+        animation: wave 2s infinite;
+      }
+      .item7-icon {
+        animation: shake 2s infinite;
+      }
+
+      @keyframes wobble {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-5deg);
+        }
+        75% {
+          transform: rotate(5deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.3) drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
+        }
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-10deg);
+        }
+        75% {
+          transform: rotate(10deg);
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal-content {
+        background: linear-gradient(135deg, #1a0000 0%, #000033 100%);
+        border: 3px solid #ff0000;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        text-align: center;
+        position: relative;
+        animation: scaleIn 0.3s ease;
+        box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 30px;
+        color: #ff0000;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .close-btn:hover {
+        transform: rotate(90deg);
+      }
+
+      .modal-icon {
+        font-size: 100px;
+        margin-bottom: 20px;
+        animation: pulse 2s infinite;
+      }
+
+      .modal-title {
+        color: #ff0000;
+        font-size: 2em;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+      }
+
+      .modal-description {
+        color: #ccc;
+        line-height: 1.8;
+        font-size: 1.1em;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 40px 0;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        background: rgba(255, 0, 0, 0.1);
+        border: 2px solid #ff0000;
+        color: #ff0000;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1em;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        background: #ff0000;
+        color: #000;
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2em;
+          letter-spacing: 4px;
+        }
+
+        .items-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Stranger Things</h1>
+      <div class="subtitle">Mysterious Collection</div>
+    </div>
+
+    <div class="container">
+      <div class="navigation">
+        <a href="#item1" class="nav-btn">Item 1</a>
+        <a href="#item2" class="nav-btn">Item 2</a>
+        <a href="#item3" class="nav-btn">Item 3</a>
+        <a href="#item4" class="nav-btn">Item 4</a>
+        <a href="#item5" class="nav-btn">Item 5</a>
+        <a href="#item6" class="nav-btn">Item 6</a>
+        <a href="#item7" class="nav-btn">Item 7</a>
+      </div>
+
+      <div class="items-grid">
+        <div class="item-card" id="item1" onclick="showModal(1)">
+          <div class="item-image">
+            <img src="item1.jpg" alt="Dustin's Thinking Cap" class="item-img" />
+          </div>
+          <div class="item-name">Dustin's Thinking Cap</div>
+          <div class="item-description">
+            The iconic cap that sparks genius ideas and unforgettable adventures
+          </div>
+        </div>
+
+        <div class="item-card" id="item2" onclick="showModal(2)">
+          <div class="item-image">
+            <img src="item2.jpg" alt="Max's Headphones" class="item-img" />
+          </div>
+          <div class="item-name">Max's Headphones</div>
+          <div class="item-description">
+            Running up that hill with the power of music against Vecna
+          </div>
+        </div>
+
+        <div class="item-card" id="item3" onclick="showModal(3)">
+          <div class="item-image">
+            <img src="item3.jpg" alt="Vecna's Clock" class="item-img" />
+          </div>
+          <div class="item-name">Vecna's Clock</div>
+          <div class="item-description">
+            The chiming grandfather clock that signals impending doom
+          </div>
+        </div>
+
+        <div class="item-card" id="item4" onclick="showModal(4)">
+          <div class="item-image">
+            <img src="item4.jpg" alt="Stranger Things Eggo" class="item-img" />
+          </div>
+          <div class="item-name">Eggo Waffles</div>
+          <div class="item-description">
+            Eleven's favorite treat from the frozen food aisle
+          </div>
+        </div>
+
+        <div class="item-card" id="item5" onclick="showModal(5)">
+          <div class="item-image">
+            <img src="item5.jpg" alt="Hellfire Club T-shirt" class="item-img" />
+          </div>
+          <div class="item-name">Hellfire Club T-Shirt</div>
+          <div class="item-description">
+            Eddie Munson's D&D club merchandise for the brave
+          </div>
+        </div>
+
+        <div class="item-card" id="item6" onclick="showModal(6)">
+          <div class="item-image">
+            <img src="item6.jpg" alt="Ahoy Cap" class="item-img" />
+          </div>
+          <div class="item-name">Ahoy Cap</div>
+          <div class="item-description">
+            Steve and Robin's Scoops Ahoy uniform essential
+          </div>
+        </div>
+
+        <div class="item-card" id="item7" onclick="showModal(7)">
+          <div class="item-image">
+            <img src="item7.jpg" alt="Steve's Bat" class="item-img" />
+          </div>
+          <div class="item-name">Steve's Bat</div>
+          <div class="item-description">
+            The nail-studded weapon of choice for Demogorgon hunting
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-icon" id="modalIcon"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-description" id="modalDescription"></div>
+      </div>
+    </div>
+
+    <script>
+      const items = [
+        {
+          icon: "🎩",
+          name: "Dustin's Thinking Cap",
+          description:
+            "This legendary cap has been through the Upside Down and back. It's not just a fashion statement – it's a symbol of loyalty, friendship, and the unbreakable bond between Dustin and his crew. When you see this cap, you know brilliant ideas and Suzie sing-alongs are never far behind.",
+        },
+        {
+          icon: "🎧",
+          name: "Max's Headphones",
+          description:
+            "These aren't just any headphones – they're a lifeline. When Kate Bush's 'Running Up That Hill' plays through these speakers, they become a shield against the darkness of Vecna's curse. Music saves lives in Hawkins, and these headphones are proof.",
+        },
+        {
+          icon: "🕐",
+          name: "Vecna's Clock",
+          description:
+            "The haunting chimes of this grandfather clock echo through the minds of Vecna's victims. Four chimes spell doom, as this timepiece counts down the final moments. It's a sinister reminder that in the Upside Down, time itself becomes a weapon.",
+        },
+        {
+          icon: "🧇",
+          name: "Eggo Waffles",
+          description:
+            "Simple frozen waffles that became a symbol of hope and connection. Eleven's love for Eggos reminds us that even those with extraordinary powers find comfort in ordinary things. Triple decker extravaganza, anyone?",
+        },
+        {
+          icon: "🔥",
+          name: "Hellfire Club T-Shirt",
+          description:
+            "More than just merch, this shirt represents the outcasts, the nerds, and the brave souls who dare to be different. Eddie Munson's Hellfire Club isn't about Satan – it's about rolling dice, slaying dragons, and finding your tribe in a world that doesn't understand you.",
+        },
+        {
+          icon: "⚓",
+          name: "Ahoy Cap",
+          description:
+            "From Scoops Ahoy to Russian code-breaking, this sailor cap has seen it all. Steve Harrington might have started as the king of Hawkins High, but this cap represents his transformation into everyone's favorite babysitter and ice cream slinger extraordinaire.",
+        },
+        {
+          icon: "⚔️",
+          name: "Steve's Bat",
+          description:
+            "When the Demogorgons come calling, you want this nail-studded beauty in your hands. Steve Harrington's signature weapon has taken down countless monsters from the Upside Down. It's crude, it's effective, and it's become as iconic as the hair of the man who wields it.",
+        },
+      ];
+
+      function showModal(itemNumber) {
+        const modal = document.getElementById("modal");
+        const item = items[itemNumber - 1];
+
+        document.getElementById("modalIcon").textContent = item.icon;
+        document.getElementById("modalTitle").textContent = item.name;
+        document.getElementById("modalDescription").textContent =
+          item.description;
+
+        modal.style.display = "flex";
+
+        // Add entrance animation
+        setTimeout(() => {
+          modal.querySelector(".modal-content").style.animation =
+            "scaleIn 0.3s ease";
+        }, 10);
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("modal");
+        modal.style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("modal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Smooth scroll for navigation
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+
+            // Add a highlight effect
+            targetElement.style.animation = "none";
+            setTimeout(() => {
+              targetElement.style.animation = "glow 1s ease";
+            }, 10);
+          }
+        });
+      });
+
+      // Add parallax effect on scroll
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const parallax = document.querySelector("body::before");
+        const speed = 0.5;
+
+        document.body.style.backgroundPositionY = -(scrolled * speed) + "px";
+      });
+
+      // Add interactive hover sound effect simulation
+      document.querySelectorAll(".item-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-5px) scale(1.02)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0) scale(1)";
+        });
+      });
+    </script>
+  </body>
+</html>
